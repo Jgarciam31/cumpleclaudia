@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claudia Madrid · 50 Años — 20 Diciembre 2026</title>
+<meta name="description" content="¡Shhh! Estás invitado a la fiesta sorpresa de los 50 años de Claudia Madrid el 20 de diciembre de 2026.">
+<meta property="og:title" content="🤫 Fiesta Sorpresa: 50 Años de Claudia Madrid">
+<meta property="og:description" content="Acompáñanos a celebrar los 50 años de Claudia este 20 de diciembre a las 5:30 PM. ¡Recuerda guardar el secreto!">
+<meta property="og:image" content="claudia-principal.jpg">
+<meta property="og:type" content="website">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg-light: #f4fafd;
+    --bg-soft: #e6f4f9;
+    --navy-dark: #071e30;
+    --navy: #0e3a5c;
+    --blue: #1b6ca8;
+    --turquoise: #26b5b0;
+    --sky: #7fd4e6;
+    --sky-light: #bde8f2;
+    --text: #163042;
+    --text-light: #4e6b7c;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg-light);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ══════════════════════════════
+     PANTALLA SOBRE
+  ══════════════════════════════ */
+  #envelope-screen {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 35%, #124e73 0%, #092942 58%, #041524 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+    gap: 18px;
+    transition: opacity 0.8s ease;
+  }
+  #envelope-screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .env-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: clamp(0.95rem, 3vw, 1.35rem);
+    color: #f0f9fc;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .env-secret-pill {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #d9f7f6;
+    background: rgba(38, 181, 176, 0.22);
+    border: 1px solid rgba(127, 212, 230, 0.45);
+    padding: 6px 16px;
+    border-radius: 20px;
+  }
+
+  /* Bloque de nombre */
+  #guest-block {
+    text-align: center;
+    min-height: 76px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .guest-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--sky-light);
+  }
+  .guest-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    color: var(--white);
+  }
+  .guest-count {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--sky-light);
+    text-transform: uppercase;
+    border: 1px solid rgba(127, 212, 230, 0.35);
+    padding: 5px 14px;
+    border-radius: 20px;
+  }
+
+  /* Sobre SVG */
+  .envelope-wrap { width: min(360px, 88vw); }
+  .env-svg { width: 100%; height: auto; }
+
+  /* Postal */
+  #postal {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: min(320px, 84vw);
+    gap: 12px;
+  }
+  #postal.show { display: flex; }
+  .postal-frame {
+    background: var(--white);
+    padding: 10px 10px 16px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(127, 212, 230, 0.4);
+    width: 100%;
+  }
+  .postal-inner { border: 1px solid var(--turquoise); padding: 3px; }
+  .postal-img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+    background: var(--bg-soft);
+  }
+  .postal-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--text);
+    text-align: center;
+    margin-top: 10px;
+  }
+  .postal-tip {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9.5px;
+    letter-spacing: 1.4px;
+    color: #e8fbff;
+    text-transform: uppercase;
+    background: rgba(14, 58, 92, 0.85);
+    padding: 10px 16px;
+    border-radius: 20px;
+    border: 1px solid rgba(127, 212, 230, 0.45);
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  /* Botón abrir */
+  .open-btn {
+    background: transparent;
+    border: 1px solid rgba(127, 212, 230, 0.65);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    padding: 16px 40px;
+    cursor: pointer;
+    transition: all 0.3s;
+    min-height: 52px;
+    min-width: 210px;
+  }
+  .open-btn:hover {
+    background: var(--turquoise);
+    color: var(--navy-dark);
+    border-color: var(--turquoise);
+  }
+  .open-btn:disabled { opacity: 0.35; cursor: default; }
+
+  /* ══════════════════════════════
+     PÁGINA PRINCIPAL
+  ══════════════════════════════ */
+  #main-page { display: none; }
+  #main-page.visible { display: block; }
+
+  /* Banner Sorpresa Fijo Superior */
+  .secret-banner {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    background: linear-gradient(90deg, var(--navy), var(--blue), var(--turquoise));
+    color: var(--white);
+    text-align: center;
+    padding: 12px 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 14px rgba(7, 30, 48, 0.25);
+  }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 92vh;
+  }
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+  }
+  .hero-photo { overflow: hidden; position: relative; background: var(--bg-soft); }
+  .hero-photo img { width: 100%; height: 100%; min-height: 92vh; object-fit: cover; display: block; }
+  @media (max-width: 768px) {
+    .hero-photo img { min-height: 50vh; height: 50vh; }
+  }
+  .hero-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, transparent 60%, var(--bg-light) 100%);
+  }
+  @media (max-width: 768px) {
+    .hero-photo::after { background: linear-gradient(to bottom, transparent 60%, var(--bg-light) 100%); }
+  }
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(32px, 5vw, 64px);
+    background: var(--bg-light);
+  }
+  .monogram {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: var(--turquoise);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .hero-names {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4.2rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--navy);
+    margin-bottom: 18px;
+  }
+  .hero-names em {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.78em;
+    color: var(--blue);
+    display: block;
+    margin-top: 6px;
+  }
+  .divider { width: 64px; height: 2px; background: linear-gradient(to right, var(--blue), var(--turquoise)); margin: 20px 0; }
+  .hero-verse {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--text-light);
+    line-height: 1.8;
+  }
+  .hero-hosts {
+    margin-top: 22px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+
+  /* Sección genérica */
+  .section { padding: clamp(50px, 8vw, 90px) clamp(20px, 5vw, 40px); }
+  .section-label {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--turquoise);
+    text-align: center;
+    margin-bottom: 40px;
+    display: block;
+  }
+
+  /* Eventos + Regla de Sorpresa */
+  .events-wrap { max-width: 880px; margin: 0 auto; }
+  .events-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 640px) { .events-grid { grid-template-columns: 1fr; } }
+  .event-card {
+    background: var(--white);
+    border: 1px solid var(--sky-light);
+    padding: clamp(28px, 5vw, 44px) clamp(20px, 4vw, 38px);
+    text-align: center;
+    position: relative;
+  }
+  .event-card::before {
+    content: '';
+    position: absolute;
+    top: 7px; left: 7px; right: -7px; bottom: -7px;
+    border: 1px solid var(--sky-light);
+    opacity: 0.7;
+    z-index: -1;
+  }
+  .event-icon { font-size: 2rem; margin-bottom: 12px; }
+  .event-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 400;
+    color: var(--navy);
+    margin-bottom: 14px;
+  }
+  .event-detail {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--text-light);
+    line-height: 1.7;
+    margin-bottom: 4px;
+  }
+  .event-place {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    color: var(--text);
+    margin: 12px 0 22px;
+    line-height: 1.6;
+  }
+  .map-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--blue), var(--turquoise));
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 13px 28px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    min-height: 46px;
+    transition: opacity 0.25s;
+  }
+  .map-btn:hover { opacity: 0.9; }
+
+  /* Countdown */
+  .countdown-section {
+    background: linear-gradient(160deg, var(--navy), var(--navy-dark));
+    padding: clamp(50px, 8vw, 80px) 20px;
+    text-align: center;
+  }
+  .countdown-grid {
+    display: flex;
+    gap: clamp(16px, 4vw, 34px);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 30px;
+  }
+  .count-item { text-align: center; min-width: 64px; }
+  .count-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1;
+    display: block;
+  }
+  .count-unit {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--sky);
+    display: block;
+    margin-top: 8px;
+  }
+
+  /* Regalo */
+  .gift-section {
+    padding: clamp(50px, 8vw, 90px) clamp(20px, 5vw, 40px);
+    background: var(--bg-light);
+  }
+  .gift-inner { max-width: 680px; margin: 0 auto; text-align: center; }
+  .gift-icon {
+    width: 78px; height: 78px;
+    margin: 0 auto 24px;
+    border: 1px solid var(--sky-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem;
+    background: var(--white);
+  }
+  .gift-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.9rem);
+    font-weight: 400;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .gift-sub {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--turquoise);
+    margin-bottom: 34px;
+  }
+  .gift-card {
+    background: var(--white);
+    border: 1px solid var(--sky-light);
+    padding: clamp(30px, 5vw, 52px) clamp(20px, 6vw, 56px);
+    position: relative;
+  }
+  .gift-card::before {
+    content: '';
+    position: absolute;
+    top: 7px; left: 7px; right: -7px; bottom: -7px;
+    border: 1px solid var(--sky-light);
+    opacity: 0.7;
+    z-index: -1;
+  }
+  .gift-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+    font-style: italic;
+    color: var(--text-light);
+    line-height: 1.9;
+    margin-bottom: 24px;
+  }
+  .gift-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 600;
+    color: var(--blue);
+    letter-spacing: 3px;
+    display: block;
+    margin-bottom: 24px;
+  }
+  .gift-footer {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--text-light);
+    line-height: 1.8;
+  }
+
+  /* Dedicatoria */
+  .promise-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 48vh;
+  }
+  @media (max-width: 640px) { .promise-section { grid-template-columns: 1fr; } }
+  .promise-text {
+    background: var(--bg-soft);
+    padding: clamp(40px, 6vw, 80px) clamp(24px, 5vw, 60px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .promise-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.9rem);
+    font-weight: 400;
+    color: var(--navy);
+    margin-bottom: 16px;
+  }
+  .promise-text p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--text-light);
+    line-height: 1.9;
+  }
+  .promise-sign {
+    margin-top: 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--turquoise);
+  }
+  .promise-photo { overflow: hidden; background: var(--bg-soft); }
+  .promise-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* RSVP dentro de la página + aviso WhatsApp */
+  .rsvp-section { max-width: 640px; margin: 0 auto; text-align: center; }
+  .rsvp-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    font-weight: 400;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .rsvp-sub {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--turquoise);
+    margin-bottom: 14px;
+  }
+  .rsvp-msg {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 28px;
+  }
+  .rsvp-info {
+    background: var(--bg-soft);
+    border: 1px solid var(--sky-light);
+    padding: 20px 28px;
+    text-align: left;
+    margin-bottom: 28px;
+  }
+  .rsvp-info p { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--text-light); margin-bottom: 4px; }
+  .rsvp-info strong { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 400; color: var(--navy); display: block; margin-bottom: 4px; }
+  .rsvp-info span { font-family: 'Montserrat', sans-serif; font-size: 10px; color: var(--blue); letter-spacing: 2px; text-transform: uppercase; }
+
+  .rsvp-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .rsvp-btn {
+    padding: 16px 36px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    min-height: 52px;
+    min-width: 190px;
+    transition: opacity 0.2s;
+  }
+  .rsvp-btn:disabled { opacity: 0.4; cursor: default; }
+  .btn-yes { background: linear-gradient(135deg, var(--blue), var(--turquoise)); color: var(--white); }
+  .btn-no { background: transparent; color: var(--text-light); border: 1px solid var(--sky); }
+  @media (max-width: 480px) {
+    .rsvp-buttons { flex-direction: column; align-items: center; }
+    .rsvp-btn { width: 100%; max-width: 300px; }
+  }
+
+  .rsvp-sending {
+    display: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--blue);
+    margin-top: 16px;
+  }
+  .rsvp-sending.show { display: block; }
+
+  .rsvp-response {
+    display: none;
+    padding: 32px 26px;
+    background: var(--white);
+    border: 1px solid var(--sky-light);
+    margin-top: 24px;
+  }
+  .rsvp-response.show { display: block; }
+  .rsvp-response h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .rsvp-response p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--text-light);
+    line-height: 1.8;
+  }
+
+  /* Bloque WhatsApp Anilzia (siempre visible) */
+  .wa-box {
+    margin-top: 26px;
+    padding: 22px 24px;
+    background: var(--bg-soft);
+    border: 1px solid var(--sky-light);
+    text-align: center;
+  }
+  .wa-box-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .wa-box-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .wa-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #1fa855;
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 13px 26px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    min-height: 46px;
+    transition: opacity 0.2s;
+  }
+  .wa-btn:hover { opacity: 0.9; }
+
+  /* Botón Flotante WhatsApp */
+  .wa-float {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 950;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #1fa855;
+    color: var(--white);
+    border: none;
+    border-radius: 50px;
+    padding: 12px 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(7, 30, 48, 0.35);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .wa-float:hover { transform: translateY(-2px); opacity: 0.95; }
+
+  /* Galería */
+  .gallery-section { max-width: 920px; margin: 0 auto; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+  @media (max-width: 600px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+  .gallery-item {
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: var(--bg-soft);
+    border: 1px solid var(--sky-light);
+  }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* Footer */
+  footer {
+    background: var(--navy-dark);
+    padding: 44px 20px 80px;
+    text-align: center;
+  }
+  .footer-names {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .footer-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    color: var(--sky-light);
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     PANTALLA DEL SOBRE
+══════════════════════════════════════ -->
+<div id="envelope-screen">
+
+  <p class="env-title">Claudia Madrid · 50 Años</p>
+  <span class="env-secret-pill">🤫 Fiesta Sorpresa · Guarda el secreto</span>
+
+  <div id="guest-block">
+    <p class="guest-label">Una invitación especial para:</p>
+    <h2 class="guest-name" id="guestNameEnv">Cargando...</h2>
+    <div class="guest-count" id="guestCountEnv"></div>
+  </div>
+
+  <!-- Sobre SVG -->
+  <div class="envelope-wrap" id="envelopeWrap">
+    <svg class="env-svg" id="envSVG" viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#d8f3fa"/>
+          <stop offset="50%" style="stop-color:#6ecae0"/>
+          <stop offset="100%" style="stop-color:#1f86b8"/>
+        </linearGradient>
+        <linearGradient id="flapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#9ee2ee"/>
+          <stop offset="100%" style="stop-color:#26b5b0"/>
+        </linearGradient>
+        <linearGradient id="sealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#1b6ca8"/>
+          <stop offset="100%" style="stop-color:#0b304d"/>
+        </linearGradient>
+        <filter id="envShadow">
+          <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="rgba(0,0,0,0.45)"/>
+        </filter>
+      </defs>
+      <rect x="20" y="110" width="360" height="180" rx="6" fill="url(#bodyGrad)" filter="url(#envShadow)"/>
+      <path d="M20,110 L200,220 L380,110 L380,290 L20,290 Z" fill="url(#bodyGrad)"/>
+      <polygon points="20,290 200,190 20,110" fill="rgba(14,58,92,0.18)"/>
+      <polygon points="380,290 200,190 380,110" fill="rgba(14,58,92,0.18)"/>
+      <polygon points="20,290 200,190 380,290" fill="rgba(14,58,92,0.22)"/>
+      <g id="envFlap" style="transform-origin:200px 110px; transition: transform 0.5s ease;">
+        <polygon points="20,110 200,225 380,110" fill="url(#flapGrad)"/>
+      </g>
+      <circle id="envSeal" cx="200" cy="200" r="30" fill="url(#sealGrad)" style="transition:opacity 0.3s;"/>
+      <circle id="envSealRing" cx="200" cy="200" r="30" fill="none" stroke="#bde8f2" stroke-width="1.5" style="transition:opacity 0.3s;"/>
+      <text id="envSealText" x="200" y="206" text-anchor="middle" font-family="Playfair Display,serif" font-weight="600" font-size="18" fill="#ffffff" letter-spacing="1" style="transition:opacity 0.3s;">50</text>
+    </svg>
+  </div>
+
+  <!-- Postal (oculta al inicio) -->
+  <div id="postal">
+    <div class="postal-frame">
+      <div class="postal-inner">
+        <img src="claudia-principal.jpg" alt="Claudia Madrid" class="postal-img" onerror="this.style.display='none'">
+      </div>
+      <p class="postal-quote">"Celebrando 50 años de vida, amor y alegría..."</p>
+    </div>
+    <p class="postal-tip">🤫 ¡Shhh! Es una fiesta sorpresa preparada con mucho amor por sus hijos José y Anilzia. ¡No le digas nada a Claudia!</p>
+  </div>
+
+  <button class="open-btn" id="openBtn" disabled>✦ Abrir Invitación ✦</button>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PÁGINA PRINCIPAL
+══════════════════════════════════════ -->
+<div id="main-page">
+
+  <div class="secret-banner">
+    🤫 ¡Es sorpresa! Por favor no le comentes nada a Claudia · Organizan José y Anilzia
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-photo">
+      <img src="claudia-principal.jpg" alt="Claudia Madrid" onerror="this.style.visibility='hidden'">
+    </div>
+    <div class="hero-content">
+      <span class="monogram">Mis 50 Años · Fiesta Sorpresa</span>
+      <h1 class="hero-names">Claudia Madrid<em>Celebrando medio siglo de vida</em></h1>
+      <div class="divider"></div>
+      <p class="hero-verse">"Hay vidas que iluminan a todos a su alrededor, y celebrar tus 50 años rodeados de quienes más te quieren es el mejor regalo que podemos darte."</p>
+      <p class="hero-hosts">Con todo nuestro amor: José & Anilzia</p>
+    </div>
+  </section>
+
+  <!-- Eventos y Nota de Sorpresa -->
+  <section class="section">
+    <div class="events-wrap">
+      <span class="section-label">Detalles de la Celebración</span>
+      <div class="events-grid">
+        <div class="event-card">
+          <div class="event-icon">🎉</div>
+          <h3 class="event-title">La Celebración</h3>
+          <p class="event-detail">Domingo, 20 de Diciembre de 2026</p>
+          <p class="event-detail" style="font-weight:600; color:var(--blue);">5:30 PM (17:30 hrs)</p>
+          <div class="divider" style="margin:14px auto;"></div>
+          <p class="event-place">Casa de Edna Maldonado<br><span style="color:var(--text-light); font-style:italic;">(Su mamá)</span></p>
+          <a class="map-btn" href="https://maps.app.goo.gl/XFeq6xvR2rbdoxv66" target="_blank" rel="noopener noreferrer">📍 Ver Ubicación</a>
+        </div>
+
+        <div class="event-card">
+          <div class="event-icon">🤫</div>
+          <h3 class="event-title">¡Es Sorpresa!</h3>
+          <p class="event-detail">Misión secreta preparada por</p>
+          <p class="event-detail" style="font-weight:600; color:var(--blue);">Sus hijos José y Anilzia</p>
+          <div class="divider" style="margin:14px auto;"></div>
+          <p class="event-place">Por favor guarda muy bien el secreto y no le menciones nada a Claudia para que viva un momento inolvidable al vernos a todos reunidos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Countdown -->
+  <section class="countdown-section">
+    <span class="section-label" style="color:var(--sky);">Falta Muy Poco</span>
+    <div class="countdown-grid">
+      <div class="count-item"><span class="count-num" id="cd-days">00</span><span class="count-unit">Días</span></div>
+      <div class="count-item"><span class="count-num" id="cd-hours">00</span><span class="count-unit">Horas</span></div>
+      <div class="count-item"><span class="count-num" id="cd-min">00</span><span class="count-unit">Minutos</span></div>
+      <div class="count-item"><span class="count-num" id="cd-sec">00</span><span class="count-unit">Segundos</span></div>
+    </div>
+  </section>
+
+  <!-- Regalo (Opcional y delicado) -->
+  <section class="gift-section">
+    <div class="gift-inner">
+      <div class="gift-icon">💙</div>
+      <h2 class="gift-title">Un Detalle con Cariño</h2>
+      <p class="gift-sub">Tu compañía es lo más valioso</p>
+      <div class="gift-card">
+        <p class="gift-text">Tu presencia, tu abrazo y compartir esta noche especial junto a Claudia son, sin duda, el regalo más grande. No hay ningún compromiso; sin embargo, si nace de tu corazón tener un detalle para consentirla en sus 50 años, te sugerimos hacerlo en:</p>
+        <span class="gift-amount">Efectivo</span>
+        <p class="gift-footer">Para que pueda disfrutarlo en lo que más desee.<br>¡Gracias por formar parte de esta sorpresa y de su vida!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dedicatoria -->
+  <section class="promise-section">
+    <div class="promise-text">
+      <h2>50 Años de Luz</h2>
+      <p>"Queremos celebrar la mujer maravillosa que eres, tu alegría, tu fortaleza y el cariño que siempre nos das. Gracias a cada persona que se suma en secreto para regalarle una sonrisa inolvidable."</p>
+      <span class="promise-sign">— José y Anilzia</span>
+    </div>
+    <div class="promise-photo">
+      <img src="claudia-foto2.jpg" alt="Claudia Madrid" onerror="this.style.display='none'">
+    </div>
+  </section>
+
+  <!-- RSVP dentro de la página + Contacto WhatsApp Anilzia -->
+  <section class="section rsvp-section">
+    <h2 class="rsvp-title">Confirmar Asistencia</h2>
+    <p class="rsvp-sub">Claudia · 50 Años</p>
+    <p class="rsvp-msg">Por favor confirma aquí tu asistencia para afinar cada detalle de la sorpresa sin que Claudia sospeche nada.</p>
+
+    <div class="rsvp-info">
+      <p>Pases reservados para el 20 de Diciembre de 2026 a nombre de:</p>
+      <strong id="rsvpName">—</strong>
+      <span id="rsvpCount">—</span>
+    </div>
+
+    <div class="rsvp-buttons" id="rsvpButtons">
+      <button class="rsvp-btn btn-yes" id="btnSi">Confirmar Asistencia</button>
+      <button class="rsvp-btn btn-no" id="btnNo">No Podré Asistir</button>
+    </div>
+
+    <p class="rsvp-sending" id="rsvpSending">Guardando tu respuesta...</p>
+
+    <div class="rsvp-response" id="rsvpResponse">
+      <h3 id="rsvpResponseTitle"></h3>
+      <p id="rsvpResponseMsg"></p>
+    </div>
+
+    <!-- Aviso siempre visible para escribirle a Anilzia -->
+    <div class="wa-box">
+      <p class="wa-box-title">💬 ¿Dudas o quieres avisar directamente?</p>
+      <p class="wa-box-text">Recuerda también escribirle por WhatsApp a su hija <strong>Anilzia García (+502 4256-8242)</strong> para cualquier consulta o coordinación de la sorpresa.</p>
+      <button class="wa-btn" id="btnWaAnilzia">💬 Escribir a Anilzia por WhatsApp</button>
+    </div>
+  </section>
+
+  <!-- Galería -->
+  <section class="section gallery-section">
+    <span class="section-label">Momentos Especiales</span>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="foto1.jpg" alt="Momento 1" onerror="this.closest('.gallery-item').style.display='none'"></div>
+      <div class="gallery-item"><img src="foto2.jpg" alt="Momento 2" onerror="this.closest('.gallery-item').style.display='none'"></div>
+      <div class="gallery-item"><img src="foto3.jpg" alt="Momento 3" onerror="this.closest('.gallery-item').style.display='none'"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="footer-names">Claudia Madrid · 50 Años</p>
+    <p class="footer-date">20 de Diciembre de 2026 · Fiesta Sorpresa · Con amor, José y Anilzia</p>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp hacia Anilzia -->
+  <button class="wa-float" id="btnWaFloat" aria-label="Escribir a Anilzia por WhatsApp">
+    💬 ¿Dudas? WhatsApp Anilzia
+  </button>
+
+</div><!-- fin #main-page -->
+
+
+<script>
+// ─── CONFIGURACIÓN ───────────────────────────────────────────────
+var SCRIPT_URL      = 'https://script.google.com/macros/s/AKfycbwXukEeModiRhYSKhGIzzngALbHGtuFfppPtbFnOpHnhAIAtBjgrsEm0zTkHae-DSoz_Q/exec';
+var WHATSAPP_NUMBER = '50242568242'; // Anilzia García (+502 42568242)
+
+var params         = new URLSearchParams(window.location.search);
+var guestId        = params.get('inv') || '';
+var guestName      = 'Estimado Invitado';
+var guestCount     = 1;
+var lastResponse   = '';
+var step           = 'open';
+
+// ─── UTILIDAD JSONP ──────────────────────────────────────────────
+function jsonp(url, callback) {
+  var cbName = 'cb_' + Date.now() + '_' + Math.floor(Math.random() * 9999);
+  var script = document.createElement('script');
+  var timer  = setTimeout(function() {
+    cleanup();
+    callback(null);
+  }, 10000);
+
+  function cleanup() {
+    clearTimeout(timer);
+    delete window[cbName];
+    if (script.parentNode) script.parentNode.removeChild(script);
+  }
+
+  window[cbName] = function(data) {
+    cleanup();
+    callback(data);
+  };
+
+  script.onerror = function() { cleanup(); callback(null); };
+  script.src = url + (url.indexOf('?') > -1 ? '&' : '?') + 'callback=' + cbName;
+  document.body.appendChild(script);
+}
+
+// ─── ACTUALIZAR UI CON DATOS DEL INVITADO ────────────────────────
+function actualizarUI() {
+  var countText = guestCount + (guestCount > 1 ? ' personas' : ' persona');
+  document.getElementById('guestNameEnv').textContent  = guestName;
+  document.getElementById('guestCountEnv').textContent = countText;
+  document.getElementById('rsvpName').textContent      = guestName;
+  document.getElementById('rsvpCount').textContent     = countText;
+
+  document.getElementById('openBtn').disabled = false;
+}
+
+// ─── CARGAR INVITADO ─────────────────────────────────────────────
+function loadGuest() {
+  var nombreParam = params.get('nombre');
+  var pParam      = params.get('p');
+  if (nombreParam) {
+    guestName  = decodeURIComponent(nombreParam);
+    guestCount = pParam ? parseInt(pParam, 10) : 1;
+    actualizarUI();
+    return;
+  }
+
+  if (!guestId) {
+    actualizarUI();
+    return;
+  }
+
+  jsonp(SCRIPT_URL + '?action=getGuest&inv=' + encodeURIComponent(guestId), function(data) {
+    if (data && data.encontrado) {
+      guestName  = data.nombre   || 'Estimado Invitado';
+      guestCount = data.personas || 1;
+    }
+    actualizarUI();
+
+    if (data && data.respondio) {
+      mostrarYaRespondio(data.respuesta);
+    }
+  });
+}
+
+// ─── ANIMACIÓN DEL SOBRE ─────────────────────────────────────────
+document.getElementById('openBtn').addEventListener('click', function() {
+  if (step === 'open') {
+    abrirSobre();
+  } else {
+    entrarInvitacion();
+  }
+});
+
+function abrirSobre() {
+  step = 'waiting';
+  var btn = document.getElementById('openBtn');
+  btn.disabled = true;
+
+  document.getElementById('envFlap').style.transform = 'rotateX(180deg)';
+
+  setTimeout(function() {
+    document.getElementById('envSeal').style.opacity     = '0';
+    document.getElementById('envSealRing').style.opacity = '0';
+    document.getElementById('envSealText').style.opacity = '0';
+  }, 200);
+
+  setTimeout(function() {
+    var wrap = document.getElementById('envelopeWrap');
+    wrap.style.transition = 'opacity 0.4s, transform 0.4s';
+    wrap.style.opacity    = '0';
+    wrap.style.transform  = 'scale(0.85)';
+    setTimeout(function() { wrap.style.display = 'none'; }, 400);
+
+    document.getElementById('postal').classList.add('show');
+  }, 500);
+
+  setTimeout(function() {
+    btn.textContent = '✦ Ver Invitación ✦';
+    btn.disabled    = false;
+    step = 'enter';
+  }, 1100);
+}
+
+function entrarInvitacion() {
+  var screen = document.getElementById('envelope-screen');
+  screen.classList.add('hidden');
+  setTimeout(function() {
+    screen.style.display = 'none';
+    document.getElementById('main-page').classList.add('visible');
+    startCountdown();
+  }, 850);
+}
+
+// ─── COUNTDOWN (20 Diciembre 2026, 17:30 hrs) ─────────────────────
+function startCountdown() {
+  var target = new Date('2026-12-20T17:30:00');
+  function tick() {
+    var diff = target - new Date();
+    if (diff <= 0) {
+      document.querySelector('.countdown-section').innerHTML =
+        '<p style="font-family:\'Playfair Display\',serif;font-size:2.3rem;color:var(--sky-light)">¡Hoy celebramos los 50 años de Claudia! 🎉💙</p>';
+      return;
+    }
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor((diff % 86400000) / 3600000);
+    var m = Math.floor((diff % 3600000) / 60000);
+    var s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-days').textContent  = String(d).padStart(2, '0');
+    document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+    document.getElementById('cd-min').textContent   = String(m).padStart(2, '0');
+    document.getElementById('cd-sec').textContent   = String(s).padStart(2, '0');
+  }
+  tick();
+  setInterval(tick, 1000);
+}
+
+// ─── RSVP EN GOOGLE SHEETS ───────────────────────────────────────
+document.getElementById('btnSi').addEventListener('click', function() { enviarRSVP('si'); });
+document.getElementById('btnNo').addEventListener('click', function() { enviarRSVP('no'); });
+
+function enviarRSVP(resp) {
+  lastResponse = resp;
+  var btns    = document.getElementById('rsvpButtons');
+  var sending = document.getElementById('rsvpSending');
+  if (btns)    btns.style.display = 'none';
+  if (sending) sending.classList.add('show');
+
+  var url = SCRIPT_URL
+    + '?action=rsvp'
+    + '&id='        + encodeURIComponent(guestId || guestName)
+    + '&nombre='    + encodeURIComponent(guestName)
+    + '&personas='  + encodeURIComponent(guestCount)
+    + '&respuesta=' + encodeURIComponent(resp);
+
+  fetch(url, { method: 'GET', mode: 'no-cors' }).catch(function() {
+    var img = new Image();
+    img.src = url + '&t=' + Date.now();
+  });
+
+  if (sending) sending.classList.remove('show');
+  mostrarRespuesta(resp);
+}
+
+function mostrarRespuesta(resp) {
+  var el = document.getElementById('rsvpResponse');
+  el.classList.add('show');
+
+  if (resp === 'si') {
+    document.getElementById('rsvpResponseTitle').textContent = '¡Qué alegría! 🎉💙';
+    document.getElementById('rsvpResponseMsg').textContent   =
+      '¡Gracias por confirmar, ' + guestName + '! Te esperamos el 20 de diciembre a las 5:30 PM. Por favor guarda el secreto y, si deseas coordinar algún detalle, escríbele por WhatsApp a Anilzia García (+502 4256-8242) con el botón de abajo.';
+  } else {
+    document.getElementById('rsvpResponseTitle').textContent = 'Lo entendemos 💙';
+    document.getElementById('rsvpResponseMsg').textContent   =
+      guestName + ', lamentamos que no puedas acompañarnos, pero agradecemos que nos avises y guardes el secreto. También puedes escribirle a Anilzia por WhatsApp abajo si deseas enviarle un mensaje.';
+  }
+}
+
+function mostrarYaRespondio(respuestaAnterior) {
+  lastResponse = respuestaAnterior === 'si' ? 'si' : 'no';
+  document.getElementById('rsvpButtons').style.display = 'none';
+  mostrarRespuesta(lastResponse);
+
+  if (lastResponse === 'si') {
+    document.getElementById('rsvpResponseTitle').textContent = '¡Ya confirmaste! ✓';
+    document.getElementById('rsvpResponseMsg').textContent   =
+      guestName + ', ya tenemos registrada tu asistencia para los 50 años de Claudia. Si necesitas avisar algo más, escríbele a Anilzia por WhatsApp (+502 4256-8242).';
+  } else {
+    document.getElementById('rsvpResponseTitle').textContent = 'Ya registramos tu respuesta';
+    document.getElementById('rsvpResponseMsg').textContent   =
+      guestName + ', ya tenemos tu respuesta registrada. Gracias por avisarnos y guardar el secreto. Si cambias de planes, escríbele a Anilzia por WhatsApp (+502 4256-8242).';
+  }
+}
+
+// ─── BOTONES WHATSAPP ANILZIA ────────────────────────────────────
+function abrirWhatsAppAnilzia() {
+  var pText = guestCount + (guestCount > 1 ? ' personas' : ' persona');
+  var msg   = '';
+
+  if (lastResponse === 'si') {
+    msg = '¡Hola Anilzia! Soy ' + guestName + ' (' + pText + '). Ya confirmé en la página mi asistencia a la fiesta sorpresa de los 50 años de Claudia Madrid. ¡Guardaré el secreto! 🤫💙';
+  } else if (lastResponse === 'no') {
+    msg = '¡Hola Anilzia! Soy ' + guestName + '. Ya registré en la página que no podré asistir a los 50 años de Claudia Madrid, pero le mando mucho cariño y ¡guardaré el secreto! 💙';
+  } else {
+    msg = '¡Hola Anilzia! Soy ' + guestName + ', te escribo por la fiesta sorpresa de los 50 años de Claudia Madrid. 🤫💙';
+  }
+
+  window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
+}
+
+document.getElementById('btnWaAnilzia').addEventListener('click', abrirWhatsAppAnilzia);
+document.getElementById('btnWaFloat').addEventListener('click', abrirWhatsAppAnilzia);
+
+loadGuest();
+</script>
+</body>
+</html>
